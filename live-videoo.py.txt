@@ -1,0 +1,31 @@
+import cv2
+from Human_Detection import Detector
+
+cap = cv2.VideoCapture(0)
+
+# Define codec and create VideoWriter
+fourcc = cv2.VideoWriter_fourcc(*'XVID')
+out = cv3.VideoWriter('output.avi', fourcc, 20.0, (640, 480))
+
+while True:
+    ret, frame = cap.read()
+    if not ret:
+        break
+
+    # Save raw frame to video
+    out.write(frame)
+
+    # Apply detector
+    detected_frame = Detector(frame)
+
+    # Show output window
+    cv2.imshow("Output", detected_frame)
+
+    # Single waitKey handler
+    key = cv2.waitKey(1) & 0xFF
+    if key == 27 or key == ord('q'):   # esc or q
+        break
+
+cap.release()
+out.release()
+cv2.destroyAllWindows()
